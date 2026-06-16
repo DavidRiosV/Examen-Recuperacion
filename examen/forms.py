@@ -82,7 +82,7 @@ class ProyectoRodajeForm(forms.ModelForm):
         if descripcion and len(descripcion) < 100:
             self.add_error('descripcion', 'La descripción debe tener al menos 100 caracteres')
 
-        # Validacion 3: Estudio apto (doble seguridad aunque el queryset ya filtra)
+        # Validacion 3: Estudio apto 
         if estudio and not estudio.apto_para_proyectos:
             self.add_error('estudio', 'El estudio no es apto para proyectos')
 

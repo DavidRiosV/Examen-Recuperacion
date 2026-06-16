@@ -3,15 +3,11 @@ from django.db import models
 
 
 class Usuario(AbstractUser):
-    """
-    Modelo de usuario personalizado único para ambos roles.
-    Los roles se gestionan mediante Grupos de Django (Directores / Actores).
-    """
     licencia_direccion = models.CharField(
         max_length=50,
         blank=True,
         null=True,
-        help_text="Obligatorio solo para Directores (Código Sindicato)"
+        help_text=
     )
 
     def __str__(self):
@@ -27,10 +23,6 @@ class Usuario(AbstractUser):
 
 
 class Serie(models.Model):
-    """
-    El campo fecha_estreno es obligatorio para la validación del Bloque 3.
-    La relación ManyToMany con actores permite el filtro del Bloque 4.
-    """
     nombre = models.CharField(max_length=100)
     fecha_estreno = models.DateField()
     actores = models.ManyToManyField(
