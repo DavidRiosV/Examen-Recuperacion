@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load bootstrap_icons %}
+
+{% block content %}
+<h2>Lista de Proyectos</h2>
+
+{% if proyectos %}
+<div class="row">
+    {% for p in proyectos %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ p.nombre }}</h5>
+                <p class="card-text">{{ p.descripcion|truncatewords:20 }}</p>
+                <p><strong>Estudio:</strong> {{ p.estudio }}</p>
+                <p><strong>Complejidad:</strong> {{ p.nivel_complejidad }}</p>
+                <p><strong>Fecha de inicio:</strong> {{ p.fecha_inicio }}</p>
+                <p><strong>Fecha de fin estimada:</strong> {{ p.fecha_fin_estimada }}</p>
+                <p><strong>Finalizado:</strong> {{ p.finalizado }}</p>
+                <p><strong>Director:</strong> {{ p.director_responsable }}</p>
+                <p><strong>Series:</strong></p>
+                <ul>
+                    {% for serie in p.series.all %}
+                    <li>{{ serie.nombre }}</li>
+                    {% endfor %}
+                </ul>
+
+                {% if user.es_director %}
+                    {% if p.director_responsable == user %}
+                    <a href="{% url 'proyecto_editar' p.id %}"
+                       class="btn btn-warning btn-sm">
+                        {% bs_icon 'pencil' %}
+                    </a>
+                    <form action="{% url 'proyecto_eliminar' p.id %}"
+                          method="post"
+                          class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('¿Estás seguro de que quieres eliminar este proyecto?')">
+                            {% bs_icon 'trash' %}
+                        </button>
+                    </form>
+                    {% endif %}
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No hay proyectos disponibles</p>
+{% endif %}
+
+{% endblock %}

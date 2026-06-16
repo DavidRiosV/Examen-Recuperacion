@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Mis series</h2>
+
+{% if series %}
+<div class="row">
+    {% for serie in series %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ serie.nombre }}</h5>
+                <p class="card-text text-muted">Estreno: {{ serie.fecha_estreno }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No tienes series registradas</p>
+{% endif %}
+
+{% endblock %}
